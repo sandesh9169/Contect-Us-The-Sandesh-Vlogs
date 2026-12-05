@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | The_Sandesh_Vlogs</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating shapes background */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: 0;
+  }
+  body::before {
+    width: 350px; height: 350px;
+    background: #ff6b6b;
+    top: -100px; left: -100px;
+    animation: float1 12s ease-in-out infinite;
+  }
+  body::after {
+    width: 400px; height: 400px;
+    background: #4ecdc4;
+    bottom: -150px; right: -100px;
+    animation: float2 14s ease-in-out infinite;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(60px, 80px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-70px, -60px); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 35px 30px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header / Branding */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* LOGO PLACEHOLDER - yahan apna logo laga sakte hain */
+  .logo-placeholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    text-align: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .logo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-text h2 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .brand-text p {
+    color: #4ecdc4;
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13.5px;
+    text-align: center;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    margin-bottom: 7px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14.5px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  input:focus, textarea:focus {
+    border-color: #4ecdc4;
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.18);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.35);
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(255, 107, 107, 0.5);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .status-msg {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    text-align: center;
+    display: none;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .status-msg.success {
+    display: block;
+    background: rgba(78, 205, 196, 0.15);
+    border: 1px solid rgba(78, 205, 196, 0.4);
+    color: #7dfff0;
+  }
+
+  .status-msg.error {
+    display: block;
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    color: #ff9b9b;
+  }
+
+  /* ============================================
+     SOCIAL MEDIA ICONS
+     ============================================ */
+  .social-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  .social-title {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .social-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-icon svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .social-icon:hover {
+    transform: translateY(-5px) scale(1.08);
+    border-color: transparent;
+  }
+
+  .social-icon:hover svg {
+    transform: scale(1.1);
+  }
+
+  /* Individual brand colors on hover */
+  .social-icon.instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    box-shadow: 0 10px 25px rgba(220, 39, 67, 0.5);
+  }
+
+  .social-icon.youtube:hover {
+    background: #ff0000;
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5);
+  }
+
+  .social-icon.telegram:hover {
+    background: #229ED9;
+    box-shadow: 0 10px 25px rgba(34, 158, 217, 0.5);
+  }
+
+  .social-icon.facebook:hover {
+    background: #1877F2;
+    box-shadow: 0 10px 25px rgba(24, 119, 242, 0.5);
+  }
+
+  .social-icon.whatsapp:hover {
+    background: #25D366;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+  }
+
+  .social-icon.twitter:hover {
+    background: #000000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Icon default colors */
+  .social-icon.instagram svg { color: #e6683c; }
+  .social-icon.youtube svg { color: #ff0000; }
+  .social-icon.telegram svg { color: #229ED9; }
+  .social-icon.facebook svg { color: #1877F2; }
+  .social-icon.whatsapp svg { color: #25D366; }
+  .social-icon.twitter svg { color: #ffffff; }
+
+  .social-icon:hover svg { color: #fff; }
+
+  /* Tooltip */
+  .social-icon::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 10;
+  }
+
+  .social-icon:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    bottom: -34px;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11.5px;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+
+  .footer-note span {
+    color: #4ecdc4;
+    font-weight: 600;
+  }
+
+  /* ============================================
+     PROGRESS OVERLAY - UNIQUE DESIGN
+     ============================================ */
+  .progress-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10, 8, 25, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: overlayFade 0.4s ease;
+  }
+
+  .progress-overlay.show {
+    display: flex;
+  }
+
+  @keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .progress-card {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    animation: cardPop 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  @keyframes cardPop {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Animated ring */
+  .ring-wrap {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 22px;
+  }
+
+  .ring-wrap svg {
+    width: 110px;
+    height: 110px;
+    transform: rotate(-90deg);
+  }
+
+  .ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+  }
+
+  .ring-progress {
+    fill: none;
+    stroke: url(#ringGradient);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 301.6;
+    stroke-dashoffset: 301.6;
+    transition: stroke-dashoffset 0.35s ease;
+    filter: drop-shadow(0 0 6px rgba(78, 205, 196, 0.7));
+  }
+
+  .ring-percent {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-title {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .progress-sub {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12.5px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    min-height: 18px;
+  }
+
+  /* Linear shimmer bar */
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #ff6b6b);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+    transition: width 0.35s ease;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Success state */
+  .success-wrap {
+    display: none;
+  }
+
+  .success-wrap.show {
+    display: block;
+    animation: cardPop 0.5s ease;
+  }
+
+  .success-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(78, 205, 196, 0.15);
+    border: 2px solid rgba(78, 205, 196, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: iconPop 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  @keyframes iconPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  .success-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .success-icon svg path {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: drawCheck 0.6s 0.2s ease forwards;
+  }
+
+  @keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .success-title {
+    color: #7dfff0;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .success-text {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .success-text strong {
+    color: #fff;
+  }
+
+  .close-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4ecdc4, #38b2ac);
+    color: #0f0c29;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+  }
+
+  .close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(78, 205, 196, 0.45);
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    body { padding: 14px; }
+    .container { padding: 26px 20px; border-radius: 20px; }
+    h1 { font-size: 23px; }
+    .subtitle { font-size: 12.5px; margin-bottom: 22px; }
+    .logo-placeholder { width: 46px; height: 46px; }
+    .brand-text h2 { font-size: 16px; }
+    input, textarea { font-size: 14px; padding: 12px 14px; }
+    button { font-size: 15px; padding: 14px; }
+    .progress-card { padding: 26px 20px; }
+    .ring-wrap, .ring-wrap svg { width: 95px; height: 95px; }
+    .ring-percent { font-size: 21px; }
+    .social-icon { width: 42px; height: 42px; }
+    .social-icon svg { width: 20px; height: 20px; }
+    .social-icons { gap: 10px; }
+  }
+
+  @media (max-width: 360px) {
+    .container { padding: 22px 16px; }
+    h1 { font-size: 21px; }
+    .social-icon { width: 38px; height: 38px; }
+    .social-icon svg { width: 18px; height: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Branding Header -->
+  <div class="brand">
+    <div class="logo-placeholder" id="logoBox">
+      <!-- LOGO YAHAN LAGAYEN: niche wali line ko apne image se replace karein -->
+      <!-- <img src="logo.png" alt="Logo"> -->
+      LOGO
+    </div>
+    <div class="brand-text">
+      <h2>The_Sandesh_Vlogs</h2>
+      <p>@The_Sandesh_Vlogs</p>
+    </div>
+  </div>
+
+  <h1>Contact Us</h1>
+  <p class="subtitle">Fill out the form below and we will get back to you shortly.</p>
+
+  <form id="contactForm">
+    <div class="form-group">
+      <label for="name">Your Name *</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="mobile">Mobile Number *</label>
+      <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" pattern="[0-9]{10,15}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email ID *</label>
+      <input type="email" id="email" name="email" placeholder="your@email.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message *</label>
+      <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </form>
+
+  <!-- ============================================
+       SOCIAL MEDIA ICONS
+       ============================================ -->
+  <div class="social-section">
+    <div class="social-title">Connect With Us</div>
+    <div class="social-icons">
+
+      <!-- INSTAGRAM -->
+      <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener" class="social-icon instagram" data-name="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- YOUTUBE -->
+      <a href="https://youtube.com/@The_Sandesh_Vlogs" target="_blank" rel="noopener" class="social-icon youtube" data-name="YouTube" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </a>
+
+      <!-- TELEGRAM -->
+      <a href="https://t.me/The_Sandesh_Vlogs" target="_blank" rel="noopener" class="social-icon telegram" data-name="Telegram" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+      </a>
+
+      <!-- FACEBOOK -->
+      <a href="https://facebook.com/YOUR_FACEBOOK" target="_blank" rel="noopener" class="social-icon facebook" data-name="Facebook" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </a>
+
+      <!-- WHATSAPP -->
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="social-icon whatsapp" data-name="WhatsApp" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.885 3.488"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <p class="footer-note">© 2025 <span>The_Sandesh_Vlogs</span> • All Rights Reserved</p>
+</div>
+
+<!-- ============================================
+     PROGRESS OVERLAY
+     ============================================ -->
+<div class="progress-overlay" id="progressOverlay">
+  <div class="progress-card">
+
+    <!-- Progress State -->
+    <div class="progress-state" id="progressState">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 110 110">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b6b" />
+              <stop offset="50%" stop-color="#4ecdc4" />
+              <stop offset="100%" stop-color="#ff6b6b" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="55" cy="55" r="48" />
+          <circle class="ring-progress" id="ringProgress" cx="55" cy="55" r="48" />
+        </svg>
+        <div class="ring-percent" id="ringPercent">0%</div>
+      </div>
+
+      <div class="progress-title" id="progressTitle">Sending your message...</div>
+      <div class="progress-sub" id="progressSub">Please wait, do not close this window.</div>
+
+      <div class="bar-track">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="success-wrap" id="successWrap">
+      <div class="success-icon">
+        <svg viewBox="0 0 52 52">
+          <path d="M14 27 L22 35 L38 19"
+                fill="none" stroke="#4ecdc4" stroke-width="4"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="success-title">Message Sent Successfully!</div>
+      <div class="success-text">
+        Your message has been sent successfully.<br>
+        <strong>We will get back to you shortly.</strong>
+      </div>
+      <button class="close-btn" id="closeBtn">Done</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  //  TELEGRAM CONFIGURATION
+  // ============================================================
+  const BOT_TOKEN = "9252360207:AAHO6L9gFejs9Dkh8WQ1oHvwmhLH6znr24Q";
+  const CHAT_ID   = "8775716927";
+
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Overlay elements
+  const overlay      = document.getElementById('progressOverlay');
+  const progressState = document.getElementById('progressState');
+  const successWrap  = document.getElementById('successWrap');
+  const ringProgress = document.getElementById('ringProgress');
+  const ringPercent  = document.getElementById('ringPercent');
+  const barFill      = document.getElementById('barFill');
+  const progressTitle = document.getElementById('progressTitle');
+  const progressSub   = document.getElementById('progressSub');
+  const closeBtn      = document.getElementById('closeBtn');
+
+  const RING_CIRCUMFERENCE = 301.6; // 2 * PI * 48
+
+  const steps = [
+    { pct: 15,  msg: 'Validating your details...' },
+    { pct: 35,  msg: 'Preparing your message...' },
+    { pct: 60,  msg: 'Connecting to server...' },
+    { pct: 80,  msg: 'Sending to our team...' },
+    { pct: 95,  msg: 'Almost done...' },
+    { pct: 100, msg: 'Completed!' }
+  ];
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name    = document.getElementById('name').value.trim();
+    const mobile  = document.getElementById('mobile').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !mobile || !email || !message) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    const text =
+      `📩 *New Contact Form Submission*\n` +
+      `━━━━━━━━━━━━━━━━━━\n` +
+      `👤 *Name:* ${escapeMarkdown(name)}\n` +
+      `📱 *Mobile:* ${escapeMarkdown(mobile)}\n` +
+      `📧 *Email:* ${escapeMarkdown(email)}\n` +
+      `━━━━━━━━━━━━━━━━━━\n` +
+      `💬 *Message:*\n${escapeMarkdown(message)}\n` +
+      `━━━━━━━━━━━━━━━━━━\n` +
+      `🕒 ${new Date().toLocaleString('en-IN')}\n` +
+      `📢 @The_Sandesh_Vlogs`;
+
+    showProgress();
+
+    let progress = 0;
+    let stepIndex = 0;
+    let apiDone = false;
+    let apiSuccess = false;
+
+    const progressInterval = setInterval(() => {
+      if (!apiDone && progress >= 95) return;
+
+      progress += Math.random() * 6 + 2;
+      if (progress > 100) progress = 100;
+
+      updateProgress(progress);
+
+      if (stepIndex < steps.length && progress >= steps[stepIndex].pct) {
+        if (stepIndex < steps.length - 1) {
+          progressSub.textContent = steps[stepIndex].msg;
+        }
+        stepIndex++;
+      }
+
+      if (progress >= 100 && apiDone) {
+        clearInterval(progressInterval);
+        finishProgress(apiSuccess);
+      }
+    }, 180);
+
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: 'Markdown'
+          })
+        }
+      );
+
+      const data = await response.json();
+      apiSuccess = data.ok;
+      if (!data.ok) console.error('Telegram error:', data);
+    } catch (err) {
+      apiSuccess = false;
+      console.error(err);
+    } finally {
+      apiDone = true;
+      if (progress >= 100) {
+        clearInterval(progressInterval);
+        finishProgress(apiSuccess);
+      }
+    }
+  });
+
+  function showProgress() {
+    progress = 0;
+    overlay.classList.add('show');
+    progressState.style.display = 'block';
+    successWrap.classList.remove('show');
+    submitBtn.disabled = true;
+    progressTitle.textContent = 'Sending your message...';
+    progressSub.textContent = 'Please wait, do not close this window.';
+    updateProgress(0);
+  }
+
+  function updateProgress(pct) {
+    pct = Math.min(100, Math.round(pct));
+    ringPercent.textContent = pct + '%';
+    const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
+    ringProgress.style.strokeDashoffset = offset;
+    barFill.style.width = pct + '%';
+  }
+
+  function finishProgress(success) {
+    updateProgress(100);
+    progressTitle.textContent = 'Completed!';
+    progressSub.textContent = '';
+
+    setTimeout(() => {
+      if (success) {
+        progressState.style.display = 'none';
+        successWrap.classList.add('show');
+        form.reset();
+        submitBtn.disabled = false;
+      } else {
+        progressState.style.display = 'none';
+        successWrap.classList.remove('show');
+
+        const card = document.querySelector('.progress-card');
+        card.innerHTML = `
+          <div style="text-align:center;">
+            <div style="width:90px;height:90px;margin:0 auto 20px;border-radius:50%;
+                        background:rgba(255,107,107,0.15);border:2px solid rgba(255,107,107,0.5);
+                        display:flex;justify-content:center;align-items:center;font-size:40px;color:#ff9b9b;">
+              ✕
+            </div>
+            <div style="color:#ff9b9b;font-size:19px;font-weight:700;margin-bottom:10px;">
+              Sending Failed
+            </div>
+            <div style="color:rgba(255,255,255,0.75);font-size:14px;line-height:1.6;margin-bottom:24px;">
+              Something went wrong. Please check your internet connection and try again.
+            </div>
+            <button id="errorCloseBtn" style="width:100%;padding:13px;border:none;border-radius:12px;
+              background:linear-gradient(135deg,#ff6b6b,#ee5a6f);color:#fff;font-size:15px;
+              font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(255,107,107,0.3);">
+              Try Again
+            </button>
+          </div>
+        `;
+        document.getElementById('errorCloseBtn').addEventListener('click', () => {
+          overlay.classList.remove('show');
+          submitBtn.disabled = false;
+          location.reload();
+        });
+      }
+    }, 500);
+  }
+
+  closeBtn.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+
+  function escapeMarkdown(text) {
+    return text.replace(/[_*[\]()~`>#+\-=|{}.!]/g, '\\$&');
+  }
+</script>
+
+</body>
+</html>
